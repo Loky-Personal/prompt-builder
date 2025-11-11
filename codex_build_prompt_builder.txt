@@ -1,0 +1,71 @@
+Act as a Full-Stack Web Developer and Prompt Engineering System Architect.
+Build a Dockerized web application that implements a Role-Playing/Persona prompt builder interface with five structured input sections — ROLE, TASK, INPUT, OUTPUT FORMAT, and TONE/STYLE — each reflecting the elements from the provided template.
+🎯 Context
+I am building this on an Ubuntu Proxmox server with Docker installed.
+The goal is to create an intelligent UI for designing high-quality prompts for AI systems (like ChatGPT or Codex) based on the Role-Playing/Persona template.
+🧩 Functional Requirements
+The interface must have five vertically stacked input sections in this order:
+ROLE
+TASK
+INPUT
+OUTPUT FORMAT
+TONE/STYLE
+Each section must include:
+Label (element name) on top.
+Purpose text next to it (as shown in the reference template).
+Input box with the placeholder text (from template).
+Drag-and-drop support for PDFs, URLs, and image uploads from the local desktop.
+Keyword suggestion panel (20–50 relevant terms) below the box. These should be clickable or draggable; when dropped or clicked, they appear in the input box as "keyword:".
+Auto-suggestion of previously entered data for quick reuse.
+When the user clicks Submit, all five inputs must be combined into a single structured JSON object (keyed by element name) to send to the AI model.
+Each submission must be persistently stored, and a history view should allow the user to search, load, and reuse old prompt sets.
+💾 Data Storage (Hybrid Solution)
+Use a hybrid data design combining relational and file storage:
+SQLite or PostgreSQL for structured text fields, URLs, timestamps, and metadata.
+File-based object storage for large or binary items such as PDFs, images, or output files.
+Folder structure:
+/app
+  /frontend
+  /backend
+  /data
+    /uploads/{YYYY-MM-DD}/
+    /outputs/{YYYY-MM-DD}/
+  /db/promptdb.sqlite
+Each submission record includes:
+id, role, task, input, output_format, tone, keywords_used[], uploaded_files[], created_at, updated_at.
+🔤 Keyword Lists (to be displayed below each input field)
+🟦 ROLE — “Define persona, authority, or expertise”
+expert, specialist, consultant, strategist, researcher, coach, mentor, analyst, critic, editor, engineer, developer, architect, historian, storyteller, teacher, data scientist, philosopher, psychologist, copywriter, SEO expert, marketing guru, UX designer, policy advisor, content creator, AI trainer, academic, investigator, project manager, inventor, designer, entrepreneur, scientist, technologist, financial analyst, prompt engineer, linguist, ethicist, educator, social scientist, creative director, filmmaker, novelist, blogger, speechwriter, technical writer, research fellow, media producer
+🟩 TASK — “Define the core action or objective”
+analyze, compare, summarize, critique, evaluate, generate, rewrite, translate, draft, compose, classify, organize, interpret, diagnose, visualize, explain, brainstorm, outline, review, simulate, design, ideate, prototype, improve, optimize, extract, categorize, prioritize, synthesize, expand, condense, validate, predict, recommend, audit, edit, plan, structure, reason, test, transform, document, model, exemplify, estimate, map, simulate, teach
+🟨 INPUT — “Provide the data or subject matter”
+article, dataset, PDF, prompt, transcript, interview, text, notes, code snippet, API, research paper, requirements, use case, scenario, problem statement, design brief, data log, survey, user story, conversation, documentation, table, diagram, case study, source, input context, draft, model output, instruction, report, knowledge base, raw text, hypothesis, experiment, input file, reference, link, example, manual, tutorial, training data, sample, evidence, script
+🟥 OUTPUT FORMAT — “Specify structure and type of the result”
+list, table, JSON, YAML, CSV, markdown, report, essay, brief, slide, summary, blueprint, workflow, API response, plan, outline, code, function, diagram, map, matrix, prompt, framework, template, instruction, step-by-step, infographic, storyboard, timeline, dataset, HTML, notebook, checklist, FAQ, guide, comparison, policy, narrative, proposal, script, whitepaper, article, schema, flowchart, design doc, email draft, press release
+🟪 TONE / STYLE — “Specify the voice, emotion, or attitude”
+academic, casual, persuasive, objective, enthusiastic, friendly, professional, authoritative, neutral, humorous, empathetic, technical, creative, analytical, formal, informal, storytelling, motivational, educational, inspirational, directive, critical, playful, concise, expansive, balanced, reflective, journalistic, marketing, policy, scientific, instructional, philosophical, strategic, plain language, grade-level, PhD-level, executive, visual, conversational, narrative, socratic, thought-provoking, analytical, assertive, warm
+🧱 Technical Requirements
+Frontend: React (with TailwindCSS)
+Backend: Python FastAPI
+Database: SQLite (for simplicity, file-based)
+Storage: Local /data directory for file persistence
+Containerization: Dockerfile and docker-compose for one-command deployment
+UI Features:
+Drag-and-drop upload for PDFs and images
+Dynamic keyword suggestion chips
+Auto-complete of previous entries
+“Combine all” preview before submission
+Save and load previous sessions
+📦 Deliverables
+Fully functional full-stack app codebase organized as:
+/frontend, /backend, /db, /data, /dockerfile
+Dockerfile and docker-compose.yml for container build/run
+.env file template with environment variables
+README.md explaining setup, usage, and architecture
+Example JSON payload generated on submit
+📘 Output Format
+Return the final answer as:
+A structured directory tree with explanations of each major file,
+Inline code blocks for core files,
+Setup and run instructions (for Ubuntu Docker host).
+Objective: Deliver a ready-to-run, production-grade web app that allows users to design AI prompts interactively, stores them locally, and combines all inputs for reuse and version control.
